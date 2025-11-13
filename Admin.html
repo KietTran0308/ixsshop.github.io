@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="vn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang quản trị</title>
+
+  <link rel="stylesheet" href="css/admin.css" />
+
+  <link rel="icon" type="image/logonhom.png" href="image/logonhom.png">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="script.js"></script>
+  <script src="https://kit.fontawesome.com/ed8ea631f4.js" crossorigin="anonymous"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="background-hopform" id="background">
+    <div class="khung_logo">
+      <img src="image/logonhom.png">
+    </div>
+    <div class="hopform">
+      <form id="formdangnhap" class="formactive" onsubmit="loginAdmin(event)">
+        <h2>ĐĂNG NHẬP TRANG QUẢN LÝ</h2>
+        <input type="email" class="form-input" placeholder="Email của bạn" required id="dangNhapEmail"
+          pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" title="VD: user@gmail.com">
+        <input type="password" class="form-input" placeholder="Mật khẩu" required id="dangNhapPassword">
+        <div class="warning" id="warn1">Vui lòng nhập đầy đủ thông tin!</div>
+        <div class="warning" id="warn2">Email hoặc mật khẩu không đúng!</div>
+        <button type="submit" class="formbutton">Đăng Nhập</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="adminContent" id="adminC">
+
+    <div class="header">
+      <div class="logo_header"><a href="Admin.html"><img src="image/logonhom.png" alt="logo"></a></div>
+      <div class="account">
+        <img src="image/Picture5.png" alt="acc" />
+        <ul class="profile-menu">
+          <li>Đổi mật khẩu</li>
+          <li>Đăng xuất</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="center">
+
+      <div class="navbar">
+        <ul>
+          <li class="active" data-page="nguoidung"><i class="fa-regular fa-user"></i> Quản lý người dùng</li>
+          <li data-page="loaisp"><i class="fa-regular fa-file"></i> Quản lý loại sản phẩm</li>
+          <li data-page="danhmuc"><i class="fa-regular fa-cloud"></i> Quản lý danh mục sản phẩm</li>
+          <li data-page="nhaphang"><i class="fa-regular fa-truck"></i> Quản lý nhập hàng</li>
+          <li data-page="giaban"><i class="fa-regular fa-bookmark"></i> Quản lý giá bán</li>
+          <li data-page="donhang"><i class="fa-regular fa-star"></i> Quản lý đơn hàng</li>
+          <li data-page="tonkho"><i class="fa-regular fa-folder"></i> Quản lý tồn kho</li>
+        </ul>
+      </div>
+
+      <div class="content">
+
+        <div id="page-nguoidung" class="page active">
+          <h2><i class="fa-regular fa-user"></i> | QUẢN LÝ NGƯỜI DÙNG</h2>
+          <div id="user-stats">
+          </div>
+          <form id="formThemNguoiDung">
+            <div class="form-container">
+              <input type="text" id="hoTenAdmin" placeholder="Họ và tên" required />
+              <input type="email" id="email" placeholder="Email" required
+                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                title="Email phải có định dạng (vd: user@gmail.com)" />
+              <select id="role" required>
+                <option value="Khách hàng">Khách hàng</option>
+                <option value="Quản trị viên">Quản trị viên</option>
+              </select>
+              <input type="password" id="password" placeholder="Mật khẩu" required minlength="6"
+                title="Mật khẩu phải có ít nhất 6 ký tự" />
+              <select id="gioiTinhAdmin" required>
+                <option value="">-- Chọn giới tính --</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+                <option value="Khác">Khác</option>
+              </select>
+              <input type="text" id="soDienThoaiAdmin" placeholder="Số điện thoại" pattern="0[0-9]{9,10}" required
+                title="Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu từ số 0" />
+              <input type="text" id="diaChiAdmin" placeholder="Địa chỉ" required />
+              <button id="addUserBtn" type="submit">Thêm tài khoản</button>
+            </div>
+          </form>
+          <hr>
+          <div class="form-container">
+            <label for="searchUser">Tìm kiếm:</label>
+            <input type="text" id="searchUser" placeholder="Tìm theo họ tên hoặc email...">
+          </div>
+
+          <table id="userTable">
+            <thead>
+              <tr>
+                <th rowspan="2">Họ tên</th>
+                <th rowspan="2">Email</th>
+                <th rowspan="2">Giới tính</th>
+                <th rowspan="2">SĐT</th>
+                <th rowspan="2">Địa chỉ</th>
+                <th rowspan="2">Vai trò</th>
+                <th colspan="2">Đơn hàng</th>
+                <th rowspan="2">Mật khẩu</th>
+                <th rowspan="2">Trạng thái</th>
+                <th rowspan="2">Ngày đăng ký</th>
+                <th rowspan="2">Hành động</th>
+              </tr>
+              <tr>
+                <th>Thành công/Đang giao</th>
+                <th>Đã hủy</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="pagination" id="nguoidung-pagination"></div>
+        </div>
+
+        <div id="page-loaisp" class="page">
+          <h2><i class="fa-regular fa-file"></i> | QUẢN LÝ LOẠI SẢN PHẨM</h2>
+          <form id="formThemLoaiSP">
+            <div class="form-container">
+              <input type="text" id="tenLoaiSP" placeholder="Tên loại sản phẩm" required />
+              <button id="themLoaiSPBtn" type="submit">Thêm loại</button>
+            </div>
+          </form>
+
+          <table id="bangLoaiSP">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tên loại</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="pagination" id="loaisp-pagination"></div>
+        </div>
+
+        <div id="page-danhmuc" class="page">
+          <h2><i class="fa-regular fa-cloud"></i> | QUẢN LÝ DANH MỤC VÀ SẢN PHẨM</h2>
+
+          <div class="form-container">
+            <label for="chonLoai">Chọn loại sản phẩm chính: </label>
+            <select id="chonLoai">
+            </select>
+          </div>
+          <hr>
+
+          <h4>1. Quản lý Danh mục con</h4>
+          <form id="formThemDanhMuc">
+            <div class="form-container">
+              <input type="text" id="tenDanhMuc" placeholder="Tên danh mục con mới (vd: Lốp, Bugi)" required />
+              <button id="themDanhMucBtn" type="submit">Thêm danh mục con</button>
+            </div>
+          </form>
+          <table id="bangDanhMuc">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tên danh mục</th>
+                <th>Thuộc loại</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="pagination" id="danhmuc-pagination"></div>
+          <hr>
+
+          <h4>2. Quản lý Sản phẩm</h4>
+          <div class="form-container">
+            <div class="filters">
+              <select id="filterSPtheoDanhMuc">
+                <option value="">-- Lọc theo danh mục con --</option>
+              </select>
+              <input type="text" id="searchSP" placeholder="Tìm theo tên hoặc mã...">
+            </div>
+            <button id="showThemSPModalBtn">Thêm sản phẩm mới</button>
+          </div>
+
+          <table id="bangSanPham">
+            <thead>
+              <tr>
+                <th>ID/Mã</th>
+                <th>Tên sản phẩm</th>
+                <th>Hình ảnh</th>
+                <th>Giá</th>
+                <th>Danh mục con</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="pagination" id="sanpham-pagination"></div>
+        </div>
+
+        <div id="page-nhaphang" class="page">
+          <h2> <i class="fa-regular fa-truck"></i> | QUẢN LÝ PHIẾU NHẬP HÀNG </h2>
+          <div class="form-container">
+            <div class="filters">
+              <input type="text" id="searchPhieuNhap" placeholder="Tìm theo Mã phiếu..." />
+            </div>
+            <button id="showThemPhieuNhapModalBtn">Tạo phiếu nhập mới</button>
+          </div>
+
+          <table id="phieuNhapTable">
+            <thead>
+              <tr>
+                <th>Mã phiếu</th>
+                <th>Ngày nhập</th>
+                <th>Số lượng sản phẩm</th>
+                <th>Tổng tiền nhập</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="pagination" id="nhaphang-pagination"></div>
+        </div>
+
+        <div id="page-giaban" class="page">
+          <h2><i class="fa-regular fa-bookmark"></i> | QUẢN LÝ GIÁ BÁN</h2>
+
+          <h4>1. Thiết lập lợi nhuận</h4>
+          <p>Chọn Loại SP để đặt % mặc định, hoặc chọn đến Sản phẩm để ghi đè lợi nhuận riêng.</p>
+
+          <form id="formGhiDeGia" onsubmit="saveProfitMargin(event)">
+            <div class="form-container">
+
+              <div>
+                <label>Loại SP:</label>
+                <select id="profitTypeSelect" class="form-input">
+                  <option value="">-- Chọn loại --</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Danh mục (Tùy chọn):</label>
+                <select id="profitCategorySelect" class="form-input" disabled>
+                  <option value="">-- (Tất cả) --</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Sản phẩm (Tùy chọn):</label>
+                <select id="profitProductSelect" class="form-input" disabled>
+                  <option value="">-- (Tất cả SP thuộc bộ lọc trên) --</option>
+                </select>
+              </div>
+
+              <div>
+                <label>Tỉ lệ lợi nhuận (%):</label>
+                <input type="number" id="profitMarginInput" class="form-input" placeholder="Chưa thiết lập" min="0">
+              </div>
+
+              <button type="submit" class="formbutton">Lưu Cài Đặt</button>
+            </div>
+          </form>
+
+          <hr />
+
+          <h4>2. Tra cứu & Sửa giá bán thủ công</h4>
+          <div class="form-container">
+            <input type="text" id="searchGiaBan" placeholder="Tìm theo tên hoặc mã sản phẩm..." />
+          </div>
+          <table id="bangGiaBan">
+            <thead>
+              <tr>
+                <th>Mã SP</th>
+                <th>Tên sản phẩm</th>
+                <th>Giá vốn (Giá nhập cuối)</th>
+                <th>% Lợi nhuận (thực tế)</th>
+                <th>Giá bán (VNĐ)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="pagination" id="giaban-pagination"></div>
+        </div>
+
+        <div id="page-donhang" class="page">
+          <h2><i class="fa-regular fa-star"></i> | QUẢN LÝ ĐƠN HÀNG</h2>
+          <div class="form-container">
+            <div class="filter-group">
+              <label for="filterNgayBatDau">Từ ngày:</label>
+              <input type="date" id="filterNgayBatDau" class="form-input">
+            </div>
+            <div class="filter-group">
+              <label for="filterNgayKetThuc">Đến ngày:</label>
+              <input type="date" id="filterNgayKetThuc" class="form-input">
+            </div>
+            <div class="filter-group">
+              <label for="filterTrangThai">Trạng thái:</label>
+              <select id="filterTrangThai" class="form-input">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Đang xử lý">Đang xử lý</option>
+                <option value="Đang giao hàng">Đang giao hàng</option>
+                <option value="Đã giao thành công">Đã giao thành công</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+            </div>
+            <button id="filterDonHangBtn" class="formbutton">Lọc</button>
+            <button id="resetFilterDonHangBtn" class="formbutton">Reset</button>
+          </div>
+
+          <table id="donHangTable">
+            <thead>
+              <tr>
+                <th>Mã ĐH</th>
+                <th>Email Khách hàng</th>
+                <th>Ngày đặt</th>
+                <th>Ngày giao dự kiến</th>
+                <th>Tổng tiền</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+          </table>
+          <div class="pagination" id="donhang-pagination"></div>
+        </div>
+
+        <div id="page-tonkho" class="page">
+          <h2><i class="fa-regular fa-folder"></i> | QUẢN LÝ TỒN KHO</h2>
+
+          <div class="admin-tabs">
+            <button class="admin-tab-button active" onclick="switchTonKhoTab('tab-baocao-tonkho', this)"> Báo cáo tồn
+              kho</button>
+            <button class="admin-tab-button" onclick="switchTonKhoTab('tab-canhbao-tonkho', this)">Cảnh báo tồn kho
+              thấp</button>
+            <button class="admin-tab-button" onclick="switchTonKhoTab('tab-baocao-nxt', this)">Báo cáo
+              Nhập-Xuất-Tồn</button>
+          </div>
+
+          <div id="tab-baocao-tonkho" class="admin-tab-content active">
+            <p>Tra cứu số lượng tồn của sản phẩm tại một thời điểm cụ thể.</p>
+            <div class="form-container">
+              <div class="filter-group">
+                <label for="nxtStartDate_tonkho">Từ ngày:</label>
+                <input type="date" id="nxtStartDate_tonkho" class="form-input">
+              </div>
+              <div class="filter-group">
+                <label for="tonKhoNgay">Tính đến ngày:</label>
+                <input type="date" id="tonKhoNgay" class="form-input">
+              </div>
+              <div class="filter-group">
+                <label for="tonKhoLoaiSP">Loại sản phẩm:</label>
+                <select id="tonKhoLoaiSP" class="form-input">
+                  <option value="">Tất cả</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="searchTonKho">Tìm sản phẩm:</label>
+                <input type="text" id="searchTonKho" placeholder="Tìm theo tên hoặc mã..." class="form-input">
+              </div>
+              <button id="runTonKhoReportBtn" class="formbutton">Tra
+                cứu</button>
+            </div>
+            <table id="tonKhoTable">
+              <thead>
+                <tr>
+                  <th>Mã SP</th>
+                  <th>Tên sản phẩm</th>
+                  <th>Loại sản phẩm</th>
+                  <th>Tồn kho (tính toán)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4">Vui lòng chọn ngày và nhấn "Tra cứu".</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="tab-canhbao-tonkho" class="admin-tab-content">
+            <p>Kiểm tra các sản phẩm có số lượng tồn kho (tính đến hôm nay) thấp hơn ngưỡng.</p>
+            <div class="form-container">
+              <div class="filter-group">
+                <label for="lowStockThreshold">Ngưỡng cảnh báo:</label>
+                <input type="number" id="lowStockThreshold" value="10" class="form-input" min="0">
+              </div>
+              <button id="runLowStockReportBtn" class="formbutton">Kiểm
+                tra</button>
+            </div>
+            <table id="lowStockTable">
+              <thead>
+                <tr>
+                  <th>Mã SP</th>
+                  <th>Tên sản phẩm</th>
+                  <th>Tồn kho (hiện tại)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="3">Nhấn "Kiểm tra" để xem cảnh báo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="tab-baocao-nxt" class="admin-tab-content">
+            <p>Tra cứu lịch sử nhập, xuất và tồn của một sản phẩm trong một khoảng thời gian.</p>
+            <div class="form-container">
+              <div class="filter-group">
+                <label for="nxtFilterLoai">Loại sản phẩm:</label>
+                <select id="nxtFilterLoai" class="form-input">
+                  <option value="">-- Tất cả loại --</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="nxtFilterTen">Tìm sản phẩm:</label>
+                <input type="text" id="nxtFilterTen" placeholder="Tìm theo tên hoặc mã..." class="form-input">
+              </div>
+              <div class="filter-group">
+                <label for="nxtStartDate">Từ ngày:</label>
+                <input type="date" id="nxtStartDate" class="form-input">
+              </div>
+              <div class="filter-group">
+                <label for="nxtEndDate">Đến ngày:</label>
+                <input type="date" id="nxtEndDate" class="form-input">
+              </div>
+              <button id="runNXTReportBtn" class="formbutton">Xem báo
+                cáo</button>
+              <div id="nxtReportResultContainer"> Vui
+                lòng chọn sản phẩm và khoảng thời gian để xem báo cáo.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="editUserModal" class="background-hopform">
+      <div class="hopform">
+        <form id="formEditUser">
+          <h2>Chỉnh sửa thông tin</h2>
+
+          <label for="editUserEmail">Email (Không thể thay đổi):</label>
+          <input type="email" id="editUserEmail" class="form-input" readonly>
+
+          <label for="editUserHoTen">Họ và tên:</label>
+          <input type="text" id="editUserHoTen" class="form-input" required>
+
+          <label for="editUserGioiTinh">Giới tính:</label>
+          <select id="editUserGioiTinh" class="form-input" required>
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+            <option value="Khác">Khác</option>
+          </select>
+
+          <label for="editUserSoDienThoai">Số điện thoại:</label>
+          <input type="tel" id="editUserSoDienThoai" class="form-input" pattern="0[0-9]{9,10}"
+            title="Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu từ số 0" required>
+
+          <label for="editUserDiaChi">Địa chỉ:</label>
+          <input type="text" id="editUserDiaChi" class="form-input" required>
+
+          <label for="editUserRole">Vai trò:</label>
+          <select id="editUserRole" class="form-input" required>
+            <option value="Khách hàng">Khách hàng</option>
+            <option value="Quản trị viên">Quản trị viên</option>
+          </select>
+
+          <div>
+            <button type="submit" class="formbutton">Lưu thay đổi</button>
+            <button type="button" class="formbutton" id="closeEditUserModalBtn">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="sanPhamModal" class="background-hopform">
+      <div class="hopform">
+        <form id="formSanPham">
+          <h2 id="modalTitle">Thêm sản phẩm mới</h2>
+          <input type="hidden" id="editProductId">
+
+          <label>Loại sản phẩm:</label>
+          <select id="formSPloai" required>
+          </select>
+          <label>Danh mục sản phẩm:</label>
+          <select id="formSPdanhMuc" required>
+          </select>
+          <label>Mã sản phẩm (VD: CAR-01, PT-102):</label>
+          <input type="text" id="formSPma" class="form-input" placeholder="Mã sản phẩm" required
+            pattern="[a-zA-Z0-9_-]+" title="Mã chỉ chứa chữ, số, gạch ngang, gạch dưới">
+          <label>Tên sản phẩm:</label>
+          <input type="text" id="formSPten" class="form-input" placeholder="Tên sản phẩm" required>
+          <label>Giá (VNĐ):</label>
+          <input type="number" id="formSPgia" class="form-input" placeholder="Chỉ nhập số, ví dụ: 720000000" required
+            min="0" title="Chỉ nhập số, không nhập chữ hay đơn vị">
+          <label>Hình ảnh chính:</label>
+          <input type="file" id="formSPhinh" class="form-input" accept="image/*">
+          <img id="imagePreview" src="" alt="Xem trước ảnh">
+
+          <label>Thông số (mỗi dòng 1 thông tin):</label>
+          <textarea id="formSPmota" class="form-input" rows="4"
+            placeholder="Động cơ: 2.0L Turbo&#10;Công suất: 320 mã lực"></textarea>
+
+          <div id="carFeaturesContainer">
+            <label>Tính năng nổi bật (mỗi dòng 1 tính năng):</label>
+            <textarea id="formSPtinhNang" class="form-input" rows="4"
+              placeholder="Hệ thống treo thể thao&#10;Phanh Brembo"></textarea>
+          </div>
+
+          <div id="carColorsContainer">
+            <h4>Quản lý màu xe & hình ảnh</h4>
+            <p>
+              Thêm các phiên bản màu cho xe. Nếu không thêm màu nào, hệ thống sẽ tự động lấy ảnh chính làm ảnh mặc
+              định.
+            </p>
+            <div>
+              <div>
+                <label>Tên màu (VD: Đỏ)</label>
+                <input type="text" id="carColorNameInput" class="form-input">
+              </div>
+              <div>
+                <label>Mã màu (VD: red, #FF0000)</label>
+                <input type="text" id="carColorCodeInput" class="form-input"
+                  pattern="^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$|^[a-zA-Z]+$"
+                  title="Nhập mã hex (vd: #FF0000) hoặc tên màu (vd: red)">
+              </div>
+              <div>
+                <label>Hình ảnh cho màu này:</label>
+                <input type="file" id="carColorImageInput" class="form-input" accept="image/*">
+              </div>
+              <button type="button" class="formbutton" id="addCarColorBtn">Thêm</button>
+            </div>
+            <table id="carColorsTable">
+              <thead>
+                <tr>
+                  <th>Tên màu</th>
+                  <th>Mã màu</th>
+                  <th>Hình ảnh</th>
+                  <th>Xóa</th>
+                </tr>
+              </thead>
+              <tbody>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <button type="submit" class="formbutton">Lưu sản phẩm</button>
+            <button type="button" class="formbutton" id="closeSanPhamModalBtn">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="phieuNhapModal" class="background-hopform">
+      <div class="hopform">
+        <form id="formPhieuNhap">
+          <h2 id="phieuNhapModalTitle">TẠO PHIẾU NHẬP MỚI</h2>
+          <input type="hidden" id="editPhieuNhapId">
+          <label>Ngày nhập:</label>
+          <input type="date" id="phieuNhapNgay" class="form-input" required>
+          <hr>
+          <h4>Thêm sản phẩm vào phiếu</h4>
+
+          <div>
+            <div>
+              <label>1. Chọn loại sản phẩm:</label>
+              <select id="phieuNhapLoaiSelect" class="form-input">
+                <option value="">-- Chọn loại --</option>
+              </select>
+            </div>
+            <div>
+              <label>2. Chọn danh mục:</label>
+              <select id="phieuNhapDanhMucSelect" class="form-input" disabled>
+                <option value="">-- Chọn loại trước --</option>
+              </select>
+            </div>
+            <div>
+              <label>3. Chọn sản phẩm:</label>
+              <select id="phieuNhapProductSelect" class="form-input" disabled>
+                <option value="">-- Chọn danh mục trước --</option>
+              </select>
+            </div>
+            <div>
+              <label>Số lượng:</label>
+              <input type="number" id="phieuNhapSoLuong" class="form-input" placeholder="SL" min="1">
+            </div>
+            <div>
+              <label>Giá nhập (VNĐ):</label>
+              <input type="number" id="phieuNhapGiaNhap" class="form-input" placeholder="Giá" min="0">
+            </div>
+            <div>
+              <button type="button" class="formbutton" id="addProductToPhieuBtn">Thêm vào phiếu</button>
+            </div>
+          </div>
+
+          <h4>Các sản phẩm trong phiếu</h4>
+          <table id="phieuNhapProductsTable">
+            <thead>
+              <tr>
+                <th>Tên sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Giá nhập</th>
+                <th>Thành tiền</th>
+                <th>Xóa</th>
+              </tr>
+            </thead>
+            <tbody>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Tổng cộng:</td>
+                <td id="phieuNhapTotal">0 VNĐ</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div>
+            <button type="submit" class="formbutton">Lưu Phiếu</button>
+            <button type="button" class="formbutton" id="closePhieuNhapModalBtn">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="donHangModal" class="background-hopform">
+      <div class="hopform">
+        <form id="formDonHang">
+          <h2 id="donHangModalTitle">Chi tiết Đơn hàng</h2>
+          <input type="hidden" id="editDonHangId">
+          <input type="hidden" id="editDonHangUserEmail">
+
+          <div class="order-details-container">
+            <div class="order-details-column" id="donHangCustomerInfo">
+              <h4>Thông tin khách hàng</h4>
+              <p><strong>Mã ĐH:</strong> <span id="dh-id"></span></p>
+              <p><strong>Email:</strong> <span id="dh-email"></span></p>
+              <p><strong>Tên:</strong> <span id="dh-ten"></span></p>
+              <p><strong>SĐT:</strong> <span id="dh-sdt"></span></p>
+              <p><strong>Địa chỉ:</strong> <span id="dh-diachi"></span></p>
+              <p><strong>Ngày đặt:</strong> <span id="dh-ngaydat"></span></p>
+              <p><strong>Ngày giao dự kiến:</strong> <span id="dh-ngaygiao"></span></p>
+              <p><strong>Tổng tiền:</strong> <span id="dh-tongtien"></span></p>
+              <p><strong>P.thức TT:</strong> <span id="dh-pptt"></span></p>
+              <p id="dh-lydohuy-container">
+                <strong>Lý do hủy:</strong>
+                <span id="dh-lydohuy"></span>
+              </p>
+            </div>
+            <div class="order-details-column" id="donHangProductsInfo">
+              <h4>Danh sách sản phẩm</h4>
+              <table id="donHangProductsTable">
+                <thead>
+                  <tr>
+                    <th>Sản phẩm (Tồn kho)</th>
+                    <th>SL</th>
+                    <th>Đơn giá</th>
+                  </tr>
+                </thead>
+                <tbody>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <hr>
+
+          <div>
+            <label for="donHangStatusSelect">Cập nhật trạng
+              thái:</label>
+            <select id="donHangStatusSelect" class="form-input">
+              <option value="Đang xử lý">Đang xử lý</option>
+              <option value="Đang giao hàng">Đang giao hàng</option>
+              <option value="Đã giao thành công">Đã giao thành công</option>
+              <option value="Đã hủy">Đã hủy</option>
+            </select>
+          </div>
+
+          <div>
+            <button type="submit" class="formbutton" id="dh-save-btn">Lưu thay đổi</button>
+            <button type="button" class="formbutton" id="closeDonHangModalBtn">Đóng</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="changePasswordModal" class="background-hopform">
+      <div class="hopform">
+        <form id="formChangePassword">
+          <h2>Đổi mật khẩu Admin</h2>
+
+          <label for="oldPassword">Mật khẩu cũ:</label>
+          <input type="password" id="oldPassword" class="form-input" required>
+
+          <label for="newPassword">Mật khẩu mới:</label>
+          <input type="password" id="newPassword" class="form-input" required minlength="6"
+            title="Mật khẩu phải có ít nhất 6 ký tự">
+
+          <label for="confirmNewPassword">Xác nhận mật khẩu mới:</label>
+          <input type="password" id="confirmNewPassword" class="form-input" required minlength="6"
+            title="Mật khẩu phải có ít nhất 6 ký tự">
+
+          <div class="warning" id="changePassWarn"></div>
+
+          <div>
+            <button type="submit" class="formbutton">Lưu thay đổi</button>
+            <button type="button" class="formbutton" id="closeChangePassModalBtn">Hủy</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="reasonModal" class="background-hopform">
+      <div class="hopform">
+        <form id="reasonForm" onsubmit="submitReason(event)">
+          <h2 id="reasonModalTitle">Nhập lý do</h2>
+          <p>Vui lòng nhập lý do cho thao tác này:</p>
+          <textarea id="reasonInput" class="form-input" rows="4" required placeholder="Nhập lý do..."></textarea>
+          <div class="warning" id="reasonWarn">
+            Vui lòng nhập lý do.
+          </div>
+          <div>
+            <button type="button" class="formbutton" onclick="cancelReason()">Hủy
+              bỏ</button>
+            <button type="submit" class="formbutton">Xác nhận</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <div id="confirmDivModal" class="background-hopform">
+      <div class="hopform">
+        <form onsubmit="event.preventDefault()">
+          <h2 id="confirmDivTitle">Xác nhận</h2>
+          <p id="confirmDivMessage">Bạn có chắc chắn?</p>
+          <div>
+            <button type="button" class="formbutton" id="confirmDivCancelBtn">Hủy
+              bỏ</button>
+            <button type="button" class="formbutton" id="confirmDivOkBtn">Xác nhận</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</body>
+
+</html>

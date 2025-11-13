@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>IXS x Honda | Ô tô</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" type="image/logonhom.png" href="image/logonhom.png">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="header">
+    <div>
+      <a href="Main.html" class="logonhom"></a>
+    </div>
+    <div class="ull">
+      <ul>
+        <li onclick="scrollToHeader()">Trang chủ</li>
+        <li onclick="scrollToDiscount()">Chương trình</li>
+        <li onclick="scrollToInfor()">Giới thiệu</li>
+        <li onclick="scrollToProduct()">Sản phẩm</li>
+        <li onclick="scrollToContact()">Liên hệ</li>
+      </ul>
+    </div>
+
+    <div class="user-section">
+      <a href="Login.html" id="loginLink"> <img src="image/Picture5.png" class="bsoc" alt="login icon"> </a>
+      <div class="user-popup" id="userPopup">
+        <div class="infor-row">
+          <p><strong>Họ tên:</strong> <span id="infoHoTen"></span></p>
+          <p><strong>Giới tính:</strong> <span id="infoGioiTinh"></span></p>
+        </div>
+        <p><strong>Email:</strong> <span id="infoEmail"></span></p>
+        <p><strong>Ngày sinh:</strong> <span id="infoSinhNhat"></span></p>
+        <p><strong>SĐT:</strong> <span id="infoSdt"></span></p>
+        <p><strong>Địa chỉ:</strong> <span id="infoDiaChi"></span></p>
+        <button id="changeInformation" class="button-infor" onclick="changeInformation()">Thay đổi thông tin cá
+          nhân</button>
+        <button id="donhang" class="button-infor" onclick="showOrders()">Đơn hàng</button>
+        <button id="logoutBtn" class="button-infor" onclick="logout()">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="orderModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-confirm">
+      <button class="close-btn-fullscreen"
+        onclick="document.getElementById('orderModal').classList.remove('show')">×</button>
+      <h2>ĐƠN HÀNG CỦA BẠN</h2>
+
+      <div class="order-search-container">
+        <input type="text" id="orderSearchInput" placeholder="Tìm theo Mã ĐH hoặc Tên sản phẩm..."
+          onkeyup="if(event.key==='Enter') showOrders(1);">
+        <button onclick="showOrders(1)">Tìm kiếm</button>
+      </div>
+      <div id="orderContent">
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-information">
+      <button class="close-btn-fullscreen" onclick="closeModal('infoModal')">×</button>
+      <h2>Thay đổi thông tin cá nhân</h2>
+
+      <form id="infoForm" onsubmit="saveInformation(event)">
+        <div class="form-group">
+          <label>Email:</label>
+          <input type="email" id="editEmail" readonly>
+        </div>
+        <div class="form-group">
+          <label>Họ và tên:</label>
+          <input type="text" id="editHoTen" required>
+        </div>
+        <div class="form-group">
+          <label>Giới tính:</label>
+          <select id="editGioiTinh" required>
+            <option value="Nam">Nam</option>
+            <option value="Nữ">Nữ</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Ngày sinh:</label>
+          <input type="date" id="editSinhNhat" required>
+        </div>
+        <div class="form-group">
+          <label>Số điện thoại:</label>
+          <input type="tel" id="editSoDienThoai" pattern="0[0-9]{9,10}"
+            title="Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu từ số 0" required readonly>
+        </div>
+        <div class="form-group">
+          <label>Địa chỉ:</label>
+          <input type="text" id="editDiaChi" required>
+        </div>
+        <div class="button-container">
+          <button type="submit" class="button-infor">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="car-search-container">
+    <div class="car-search-detail">
+      <input type="text" id="carSearchInput" placeholder="Tìm theo tên xe hoặc mã (vd: 'City' hoặc '7')...">
+      <button id="carSearchButton" onclick="searchCarAndShowDetail()"><i class="fa fa-search"></i></button>
+    </div>
+  </div>
+
+  <div class="b1" id="targetHeader">
+    <img src="image/logo.png" class="logo">
+    <div class="sliders">
+      <img src="image/honda1.jpg" class="active">
+      <img src="image/honda3.jpg">
+      <img src="image/banner2.jpg">
+      <img src="image/banner1.png">
+    </div>
+    <div class="prevSlidersL" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></div>
+    <div class="prevSlidersR" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></div>
+  </div>
+
+  <div class="b2" id="targetDiscount">
+    <div class="b2in">
+      <div class="product-grid" id="products">
+        <div class="product"> ... XE 1 ... </div>
+        <div class="product"> ... XE 2 ... </div>
+        <div class="product"> ... XE 3 ... </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="b3">
+    <img src="image/logo.png" class="logo">
+  </div>
+
+  <div class="b44" id="targetIF">
+    <div class="b44-text">
+      <h2>VỀ HONDA</h2>
+      <p class="b4-text-p">
+        Honda viết tiếp ước mơ với tầm nhìn mang lại NIỀM VUI MỞ RỘNG TIỀM NĂNG CUỘC SỐNG.
+        <br><br>
+        Honda đề cao sự đa dạng của cá nhân và xã hội ĐỂ MANG LẠI NHỮNG SẢN PHẨM VÀ DỊCH VỤ LÝ TƯỞNG
+        nâng cao chất lượng cuộc sống tự do, an toàn và thoải mái, nhân rộng niềm vui của tất cả mọi người.
+      </p>
+    </div>
+    <div class="b4-image">
+      <img src="image/hondacity.jpg" class="image4" alt="Về Honda">
+    </div>
+  </div>
+
+  <div class="b4" id="tintuc">
+    <div class="b4-image">
+      <img src="image/hondabanner.jpg" class="imageb4" alt="Tin tức">
+    </div>
+    <div class="content1">
+      <h2>TIN TỨC</h2>
+      <p><i>Hà Nội, ngày 04 tháng 04 năm 2025</i></p>
+      <p class="b4-text-pp">
+        Công ty Honda Việt Nam (HVN) chính thức tổ chức Lễ giới thiệu sản phẩm với chủ đề “Green in Motion”. Sự kiện
+        không chỉ đánh dấu bước tiến vượt bậc mở ra kỷ nguyên di chuyển xanh, mà còn thể hiện cam kết mạnh mẽ của HVN
+        trong việc bảo vệ môi trường và hướng tới hiện thực hóa mục tiêu “Trung hòa Carbon vào năm 2050” của Chính phủ
+        Việt Nam và Honda Motor.
+      </p>
+    </div>
+  </div>
+
+  <div class="b5" id="targetProduct">
+    <div class="product-grid2" id="productList">
+    </div>
+    <div class="pagination" id="car-pagination">
+    </div>
+
+    <div class="car-detail" id="carDetail">
+      <div class="car-info">
+        <div class="car-img">
+          <img id="detailImg" src="" alt="">
+          <div class="color-dots" id="colorDots">
+          </div>
+        </div>
+        <div class="car-details">
+          <h2 id="detailName">Tên xe</h2>
+          <div class="price" id="detailPrice">Giá xe</div>
+          <div class="details-grid">
+            <div class="specs-box">
+              <h3> Thông số kỹ thuật</h3>
+              <ul class="specs-list" id="detailSpecs">
+                <li>Đang tải...</li>
+              </ul>
+            </div>
+            <div class="features-box">
+              <h3> Tính năng nổi bật</h3>
+              <ul class="features-list" id="detailFeatures">
+                <li>Đang tải...</li>
+              </ul>
+            </div>
+          </div>
+          <div class="button-container">
+            <button class="back-btn" onclick="hideDetail()">← Quay lại</button>
+            <button class="add-to-cart-btn" onclick="addToCartFromDetail()">
+              Thêm vào giỏ hàng
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="b6" id="b6">
+    <div class="tabs">
+      <select id="tabDropdown" class="tab-dropdown">
+        <option value="phu-tung">Phụ tùng</option>
+        <option value="phu-kien">Phụ kiện</option>
+        <option value="dau-nhon">Dầu nhờn và hóa chất</option>
+      </select>
+
+      <div class="searchfil">
+        <div class="filters">
+          <select id="filterPrice">
+            <option value="">Lọc theo giá</option>
+            <option value="duoi1trieu">Dưới 1 triệu</option>
+            <option value="1-3trieu">1 - 3 triệu</option>
+            <option value="3-5trieu">3 - 5 triệu</option>
+            <option value="tren5trieu">Trên 5 triệu</option>
+          </select>
+          <select id="filterBrand">
+            <option value="">Lọc theo hãng xe</option>
+            <option value="accord">Accord</option>
+            <option value="br-v">Br-V</option>
+            <option value="city">City</option>
+            <option value="civic">Civic</option>
+            <option value="br-v">Cr-V</option>
+            <option value="hr-v">Hr-V</option>
+            <option value="khac">Khác</option>
+          </select>
+          <button onclick="applyFilters()">Áp dụng bộ lọc</button>
+          <button onclick="resetFilters()">Đặt lại</button>
+        </div>
+        <div class="searchB6">
+          <input type="text" id="searchB6" placeholder="Tìm kiếm sản phẩm...">
+          <button onClick="searchB6()"><i class="fa fa-search"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="phu-tung" class="tab-content active">
+      <div id="phu-tung-container" class="products-grid"></div>
+      <div class="pagination" id="phu-tung-pagination"></div>
+    </div>
+
+    <div id="phu-kien" class="tab-content">
+      <div id="phu-kien-container" class="products-grid"></div>
+      <div class="pagination" id="phu-kien-pagination"></div>
+    </div>
+
+    <div id="dau-nhon" class="tab-content">
+      <div id="dau-nhon-container" class="products-grid"></div>
+      <div class="pagination" id="dau-nhon-pagination"></div>
+    </div>
+  </div>
+
+  <div class="footer" id="targetContact">
+    <div class="contact-section">
+      <h2 class="section-title">CONTACT</h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-text">273 An Dương Vương, Phường Chợ Quán, TP. HCM.</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="contact-text">
+            Hotline: 1800.xxxx<br>
+            Điện thoại: 028.xxxx.xxxx
+          </div>
+        </div>
+      </div>
+      <h3 class="contact-subtitle">ASK AN EXPERT</h3>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="contact-text">
+          Email: <a href="mailto:ixsstore@gmail.com" class="email-link">ixsstore@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="about-section">
+      <h2 class="section-title">MORE ABOUT US</h2>
+      <div class="about-content">
+        <p>Website được xây dựng và thiết kế bởi một nhóm sinh viên trường Đại học Sài Gòn, để phục vụ đồ án học phần.
+          Không mang mục đích thương mai.</p>
+        <p>Website Honda chính thống: <a href="https://www.honda.com.vn/o-to">Click vào đây.</a></p>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/HondaVietnam/about_places/" class="social-link">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://x.com/Honda" class="social-link">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com/hondavietnam_official/" class="social-link">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.youtube.com/hondavietnamofficial" class="social-link">
+          <i class="fab fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="cartModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-cart cart">
+      <button class="close-btn-fullscreen"
+        onclick="document.getElementById('cartModal').classList.remove('show')">×</button>
+      <h2>GIỎ HÀNG CỦA BẠN</h2>
+      <table id="cartTable"></table>
+      <h3 id="total"></h3>
+      <button class="confirm" id="confirm" onclick="thanhToan()">Thanh toán</button>
+    </div>
+  </div>
+
+  <button class="cart-btn" id="button-car" onclick="document.getElementById('cartModal').classList.add('show')">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span id="cartCount">0</span>
+  </button>
+
+  <div id="paymentModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-payment payment">
+      <button class="close-btn-fullscreen" onclick="closeModal('paymentModal')">×</button>
+      <h2>THÔNG TIN THANH TOÁN</h2>
+      <form class="payment" id="paymentForm" onsubmit="informationPayment(event)">
+        <h3>Thông tin cá nhân</h3>
+        <label>Họ và tên<span>*</span></label>
+        <input type="text" id="paymentHoTen" required>
+        <label>Số điện thoại<span>*</span></label>
+        <input type="tel" id="paymentSoDienThoai" required pattern="0[0-9]{9,10}"
+          title="Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu từ số 0" readonly>
+        <label>Email<span>*</span></label>
+        <input type="email" id="email" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+          title="vd: user@gmail.com" readonly>
+        <label>Địa chỉ giao hàng<span>*</span></label>
+        <input type="text" id="paymentDiaChi" required>
+
+        <h3>Phương thức thanh toán<span>*</span></h3>
+        <div class="payment-methods">
+          <label><input type="radio" name="paymentMethod" value="COD" required> Thanh toán khi nhận hàng </label>
+          <label><input type="radio" name="paymentMethod" value="Bank" required> Chuyển khoản ngân hàng </label>
+        </div>
+
+        <button type="submit" class="confirm">Xác nhận đơn hàng</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-confirm">
+      <button class="close-btn-fullscreen" onclick="closeModal('confirmModal')">×</button>
+      <h2>XÁC NHẬN ĐƠN HÀNG</h2>
+
+      <div class="confirm-container">
+        <div class="confirm-left">
+          <h3>Thông tin khách hàng</h3>
+          <table id="confirmCustomer"></table>
+          <h3>Phương thức thanh toán</h3>
+          <div class="confirm-payment">
+            <p id="confirmPaymentMethod"></p>
+          </div>
+        </div>
+        <div class="confirm-right">
+          <h3>Sản phẩm</h3>
+          <div id="confirmProducts"></div>
+          <h3>Tổng tiền</h3>
+          <div id="confirmTotal"></div>
+          <button class="confirm" onclick="finalConfirm()">Xác nhận thanh toán</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="succesModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-succes">
+      Bạn đã đặt hàng thành công
+    </div>
+  </div>
+
+  <div id="reasonModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-reason">
+      <h2 id="reasonModalTitle">Nhập lý do</h2>
+      <form id="reasonForm" onsubmit="submitReason(event)">
+        <p>Vui lòng nhập lý do cho thao tác này:</p>
+        <textarea id="reasonInput" rows="4" required placeholder="Nhập lý do..."></textarea>
+        <div class="reason-warn" id="reasonWarn">
+          Vui lòng nhập lý do.
+        </div>
+        <div class="reason-buttons">
+          <button type="button" class="reason-btn cancel" onclick="cancelReason()">Hủy bỏ</button>
+          <button type="submit" class="reason-btn confirm">Xác nhận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="confirmDivModal" class="modal-fullscreen">
+    <div class="modal-fullscreen-reason">
+      <h2 id="confirmDivTitle">Xác nhận</h2>
+      <p id="confirmDivMessage" style="font-size: 1.1em; line-height: 1.5; color: #333;">Bạn có chắc chắn?</p>
+      <div class="reason-buttons">
+        <button type="button" class="reason-btn cancel" id="confirmDivCancelBtn">Hủy bỏ</button>
+        <button type="button" class="reason-btn confirm" id="confirmDivOkBtn">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="searchToast" class="search-toast"></div>
+
+</body>
+</html>

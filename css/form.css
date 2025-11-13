@@ -1,0 +1,173 @@
+/* =================================================================
+ * BODY & BACKGROUND
+ * ================================================================= */
+body {
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  font-family: "Playfair Display", serif;
+  
+  background-image: linear-gradient(
+    180deg,
+    hsla(3, 70%, 54%, 1) 0%,
+    hsla(354, 50%, 37%, 1) 43%,
+    hsla(0, 0%, 15%, 1) 100%
+  );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* =================================================================
+ * LOGO
+ * ================================================================= */
+.khung_logo {
+  position: absolute;
+  display: flex;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 25vh;
+  overflow: hidden;
+}
+
+.khung_logo img {
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+}
+
+/* =================================================================
+ * FORM CONTAINER CHUNG (.hopform)
+ * ================================================================= */
+.hopform {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 50vw;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 3vh 4vw;
+
+  box-shadow: 0 0 2vh rgba(0, 0, 0, 0.8);
+  border-radius: 1vh;
+  box-sizing: border-box;
+}
+
+/* Tiêu đề H2 bên trong form */
+.hopform h2 {
+  text-align: center;
+  font-size: 5vh;
+  color: #000;
+  margin: 1vh 0 3vh 0;
+  margin-bottom: 3vh;
+}
+
+/* =================================================================
+ * CÁC THÀNH PHẦN FORM (Input, Button, Link...)
+ * ================================================================= */
+
+/* Ô nhập liệu */
+.form-input {
+  width: 100%;
+  padding: 1.5vh 1%;
+  margin-bottom: 2vh;
+  border: none;
+  border-bottom: 0.3vh solid #999;
+  outline: none;
+  background: transparent;
+  font-size: 2vh;
+  transition: 0.3s;
+  box-sizing: border-box; /* QUAN TRỌNG */
+}
+
+.form-input:focus {
+  border-bottom-color: #c00;
+}
+
+/* Nút Submit */
+.formbutton {
+  width: 100%;
+  padding: 1vh;
+  border: none;
+  cursor: pointer;
+  background-color: #c00;
+  color: white;
+  font-size: 2vh;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.formbutton:hover {
+  background-color: #ff3333;
+}
+
+/* Link điều hướng (Đăng ký, Đăng nhập...) */
+.form-content {
+  display: flex;
+  position: relative;
+}
+
+.form-content p {
+  margin-top: 2vh;
+  font-size: 2vh;
+  flex: 1; /* Chia đều không gian */
+}
+
+/* Đảm bảo link "Quên mật khẩu" luôn ở bên phải */
+.form-content .p2 {
+  position: absolute;
+  right: 0;
+  text-align: right; /* Thêm căn phải */
+  flex: 1; /* Thêm flex */
+}
+
+/* Căn giữa cho link ở form quên mật khẩu */
+#formquenmatkhau p {
+  text-align: center;
+}
+
+/* Định dạng chung cho thẻ <a> */
+.form-content p a,
+.form p a {
+  color: #c00;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.hopform p a:hover {
+  text-decoration: underline;
+}
+
+/* =================================================================
+ * TRẠNG THÁI FORM (Ẩn/Hiện/Lỗi)
+ * ================================================================= */
+
+/* Lớp Ẩn/Hiện */
+.form {
+  display: none;
+}
+.formactive {
+  display: block;
+}
+
+/* Lớp Cảnh báo lỗi */
+.warning {
+  color: red;
+  margin: 0 2vh 2vh 0;
+  display: none;
+  font-size: 1.8vh;
+}
+
+/* =================================================================
+ * MEDIA QUERY (Responsive)
+ * ================================================================= */
+@media (max-width: 600px) {
+  .hopform {
+    width: 90vw;
+    max-width: 90vw;
+  }
+}

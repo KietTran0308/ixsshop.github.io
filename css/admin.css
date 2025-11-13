@@ -1,0 +1,1145 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: "Playfair Display", serif;
+}
+
+/* =================================================================
+ * PHẦN LOGIN 
+ * ================================================================= */
+.background-hopform {
+  padding: 0;
+  margin: 0;
+  background-image: linear-gradient(
+    180deg,
+    hsla(0, 0%, 15%, 1) 0%,
+    hsla(354, 50%, 37%, 1) 43%,
+    hsla(3, 70%, 54%, 1) 100%
+  );
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.khung_logo {
+  position: absolute;
+  display: flex;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  height: 25vh;
+  overflow: hidden;
+  top: 2vh;
+}
+
+.khung_logo img {
+  object-fit: contain;
+  height: 130%;
+  width: 100%;
+}
+
+.hopform {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: 45vw;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 3vh 4vw;
+  border-radius: 1vh;
+  box-sizing: border-box;
+}
+
+.hopform h2 {
+  text-align: center;
+  font-size: 4vh;
+  color: #000;
+  margin: 1vh 0 5vh 0;
+}
+
+.formactive {
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  padding: 1.5vh 1vw;
+  margin-bottom: 2vh;
+  border: none;
+  outline: none;
+  border-bottom: 0.3vh solid #999;
+  background: transparent;
+  font-size: 2vh;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-bottom-color: #c00;
+}
+
+.formbutton {
+  width: 100%;
+  padding: 1vh;
+  border: none;
+  cursor: pointer;
+  background-color: #c00;
+  color: white;
+  font-size: 2vh;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.formbutton:hover {
+  background-color: #ff3333;
+}
+
+.warning {
+  color: red;
+  margin: 0 2vh 2vh 0;
+  display: none;
+  font-size: 1.8vh;
+}
+
+/* =================================================================
+ * GIAO DIỆN CHÍNH 
+ * ================================================================= */
+.adminContent {
+  width: 100vw;
+  height: 100vh; /* Thêm để chiếm toàn màn hình */
+  display: none;
+  flex-direction: column; /* Thêm */
+}
+
+.header {
+  height: 10vh;
+  background-color: black;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2vw;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.logo_header {
+  height: 14vh;
+  width: auto;
+}
+
+.logo_header img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.account {
+  position: relative;
+  right: 0;
+  cursor: pointer;
+}
+
+.account img {
+  height: 8vh;
+  width: 8vh;
+  border-radius: 50%;
+  background-color: black;
+}
+
+.account img:hover {
+  background-color: #8c2f39;
+}
+
+/* Dropdown */
+.profile-menu {
+  border-left: 0.5vw solid #cc4c59;
+  list-style-type: none;
+  position: absolute;
+  margin-top: 1vh;
+  padding: 0;
+  right: 0;
+  background-color: white;
+  color: black;
+  display: none;
+  overflow: hidden;
+  width: 10vw;
+  min-width: 150px;
+  z-index: 1000;
+  border-radius: 0.5vh;
+  box-shadow: 0 0.3vh 1vh rgba(0, 0, 0, 0.15);
+}
+
+.profile-menu li {
+  padding: 1.5vh 1vw;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-menu li:hover {
+  background-color: #f0f0f0;
+}
+
+.center {
+  display: flex;
+  height: 90vh;
+}
+
+.navbar {
+  width: 21vw;
+  background-color: #1a1a1a;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 2vh;
+  box-sizing: border-box;
+}
+
+.navbar ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+.navbar li {
+  padding: 3vh 1.5vw;
+  border-radius: 1vh;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.navbar li:hover,
+.navbar li.active {
+  background-color: #8c2f39;
+  color: white; /* Thêm color white vào đây */
+  font-weight: bold; /* Thêm font-weight vào đây */
+}
+
+/* Content */
+.content {
+  flex: 1;
+  background: #f4f6f8;
+  padding: 2vh;
+  overflow-y: scroll;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  color: #8c2f39;
+}
+
+/* =================================================================
+ * CÁC THÀNH PHẦN CHUNG 
+ * ================================================================= */
+
+/* ===== Bảng chung ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2vh;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+table th,
+table td {
+  border: 1px solid #ccc;
+  padding: 1.2vh;
+  text-align: center;
+  font-size: 2vh;
+}
+
+table th {
+  background-color: #8c2f39;
+  color: white;
+}
+
+table td {
+  color: #333;
+}
+
+/* ===== Nút chung ===== */
+button {
+  margin: 0.3vh; /* 2px -> 0.3vh */
+  padding: 0.8vh 1vw; /* 5px 8px -> 0.8vh 1vw */
+  cursor: pointer;
+  border: none;
+  border-radius: 0.5vh; /* 4px -> 0.5vh */
+  transition: opacity 0.3s;
+  font-family: "Playfair Display", serif;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Các loại nút */
+.edit-btn {
+  background: #ffc107;
+  color: black;
+}
+.delete-btn {
+  background: #dc3545;
+  color: white;
+}
+.lock-btn,
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+.confirm-btn,
+.add-type-btn,
+.add-product-btn {
+  background: #28a745;
+  color: white;
+}
+.reset-btn {
+  background: #17a2b8;
+  color: white;
+}
+
+/* ===== Trạng thái (Status) ===== */
+/* .active { ... } -> BỊ XÓA VÌ GÂY XUNG ĐỘT */
+td.locked {
+  color: red;
+  font-weight: bold;
+}
+
+#userTable .active {
+  color: green;
+}
+
+/* ===== Form container chung (Thêm User, Loại SP...) ===== */
+.form-container:not(#profit-settings-form) {
+  margin-bottom: 2vh;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1vw; /* 10px -> 1vw */
+  align-items: center;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container input[type="number"],
+.form-container input[type="date"],
+.form-container select {
+  padding: 1vh;
+  font-size: 1.65vh;
+  border: 1px solid #ccc;
+  border-radius: 0.5vh;
+  font-family: "Playfair Display", serif;
+}
+
+.form-container button {
+  padding: 1vh 1.5vw;
+  font-size: 1.8vh;
+  background: #8c2f39;
+  color: white;
+}
+
+.form-container button#addUserBtn {
+  background: #35b452fd;
+}
+
+/* =================================================================
+ * CSS CHO CÁC TRANG CỤ THỂ
+ * ================================================================= */
+
+/* ===== Trang Quản lý Giá Bán ===== */
+#profit-settings-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20vw, 1fr));
+  gap: 1.4vh;
+  background: white;
+  padding: 3vh;
+  border-radius: 1vh;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.profit-setting-item {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+}
+
+.profit-setting-item label {
+  font-weight: 600;
+  min-width: 8vw;
+}
+.profit-setting-item input {
+  width: 8vw;
+  padding: 1vh;
+}
+.profit-setting-item button {
+  padding: 1vh 1.5vw;
+  font-size: 1.8vh;
+  color: white;
+  background: #8c2f39;
+}
+#bangGiaBan .gia-ban-input {
+  width: 10vw;
+  padding: 0.8vh;
+  border: 1px solid #ccc;
+  border-radius: 0.5vh;
+  text-align: right;
+  font-family: "Playfair Display", serif;
+  font-size: 1em;
+}
+#bangGiaBan .gia-ban-input:focus {
+  border-color: #8c2f39;
+  outline: none;
+  background: #fff8f8;
+}
+
+/* --- Trang Quản lý Người dùng --- */
+#user-stats {
+  margin-bottom: 2vh;
+  background: rgb(245, 245, 245);
+}
+
+#formThemNguoiDung + hr {
+  margin: 1vh 0;
+}
+
+/* Container tìm kiếm */
+#page-nguoidung hr + .form-container {
+  justify-content: flex-start;
+  margin-bottom: 1vh;
+}
+/* THÊM: Thay thế inline style */
+#page-nguoidung hr + .form-container label[for="searchUser"] {
+  font-weight: 600;
+  font-size: 1.1em;
+}
+
+#searchUser {
+  width: 30vw;
+  padding: 1.5vh;
+}
+
+/* --- Trang Danh mục & Sản phẩm --- */
+/* THÊM: Thay thế inline style */
+#page-danhmuc .form-container label[for="chonLoai"] {
+  font-weight: 700;
+}
+
+#page-danhmuc hr {
+  margin: 20px 0;
+}
+
+/* HR sau bảng danh mục */
+#page-danhmuc #bangDanhMuc + .pagination + hr {
+  margin: 30px 0;
+}
+
+/* Thanh filter/button "Thêm SP" */
+#page-danhmuc h4 + .form-container + .form-container {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filters {
+  display: flex;
+  gap: 2.5vw;
+}
+
+/* --- Trang Nhập Hàng --- */
+#page-nhaphang .form-container {
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* --- Trang Giá Bán --- */
+#formGhiDeGia .form-container {
+  gap: 1vw;
+  background: #f9f9f9;
+  padding: 1.5vw;
+  border-radius: 1vw;
+}
+/* THÊM: Thay thế inline style */
+#formGhiDeGia .form-container label {
+  font-size: 0.9em;
+}
+
+#formGhiDeGia .form-container > div { flex: 1; }
+#formGhiDeGia .form-container > div:nth-child(3) { flex: 2; } /* SP select */
+#formGhiDeGia .form-container button {
+  height: 5.5vh;
+  flex: 0.5;
+}
+#formGhiDeGia .form-input {
+  padding: 1.2vh;
+}
+#page-giaban hr {
+  margin: 30px 0;
+}
+
+/* --- Trang Đơn Hàng --- */
+#page-donhang .form-container {
+  gap: 3vw;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+#page-donhang .form-container .form-input {
+  padding: 1.2vh;
+}
+#filterDonHangBtn, #resetFilterDonHangBtn {
+  padding: 1.5vh 3vw;
+  height: auto;
+}
+#resetFilterDonHangBtn {
+  background-color: #777;
+}
+
+/* --- Trang Tồn Kho (Chung cho các tab) --- */
+#tab-baocao-tonkho .form-container,
+#tab-canhbao-tonkho .form-container,
+#tab-baocao-nxt .form-container {
+  gap: 3vw;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+#tab-baocao-tonkho .form-input,
+#tab-canhbao-tonkho .form-input,
+#tab-baocao-nxt .form-input {
+  padding: 1.2vh;
+}
+
+#lowStockThreshold {
+  width: 20vw;
+}
+
+#runTonKhoReportBtn,
+#runLowStockReportBtn,
+#runNXTReportBtn {
+  padding: 1.5vh 3vw;
+  height: auto;
+}
+
+/* THÊM: Thay thế inline style "flex: 1" */
+#tab-baocao-nxt .filter-group[style*="flex: 1"],
+#tab-baocao-nxt .filter-group.flex-1 { /* Thêm class .flex-1 vào HTML để sạch hơn */
+  flex: 1;
+}
+
+#nxtReportResultContainer {
+  width: 100%;
+  background: white;
+  color: #8c2f39;
+  border: 1px solid #eee;
+  font-size: 1.1em;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* =================================================================
+ * CSS CHO MODAL (HỘP THOẠI)
+ * ================================================================= */
+
+/* Ghi đè .hopform CHỈ khi nó nằm trong modal */
+#sanPhamModal .hopform,
+#phieuNhapModal .hopform,
+#changePasswordModal .hopform,
+#editUserModal .hopform,
+#donHangModal .hopform,
+#reasonModal .hopform,
+#confirmDivModal .hopform { /* THÊM: Áp dụng cho cả confirm modal */
+  width: 60vw;
+  max-width: 90vw;
+  background-color: #ffffff;
+  padding: 2.5vw; /* Giảm padding một chút */
+  font-size: 2vh;
+  position: absolute;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+/* Modal phiếu nhập to hơn */
+#phieuNhapModal .hopform {
+  width: 80vw;
+}
+/* THÊM: Thay thế inline style */
+#confirmDivModal .hopform {
+  background-color: white;
+}
+#confirmDivMessage {
+  color: #333;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+
+/* CSS chung cho label và input trong modal */
+#sanPhamModal label,
+#phieuNhapModal label,
+#changePasswordModal label,
+#editUserModal label {
+  display: block;
+  margin-top: 2vh; /* 15px -> 2vh */
+  margin-bottom: 0.8vh; /* 5px -> 0.8vh */
+  font-weight: 600;
+  color: #333;
+}
+
+#sanPhamModal select,
+#sanPhamModal input.form-input,
+#sanPhamModal textarea.form-input,
+#phieuNhapModal select,
+#phieuNhapModal input.form-input,
+#phieuNhapModal input[type="date"],
+#changePasswordModal .form-input,
+#editUserModal select {
+  width: 100%;
+  padding: 1.5vh; /* 10px -> 1.5vh */
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 0.5vh; /* 4px -> 0.5vh */
+  background-color: #f9f9f9;
+  box-sizing: border-box;
+  margin-bottom: 0;
+}
+
+#sanPhamModal .form-input:focus,
+#sanPhamModal select:focus,
+#phieuNhapModal .form-input:focus,
+#phieuNhapModal select:focus,
+#phieuNhapModal input[type="date"]:focus,
+#changePasswordModal .form-input:focus {
+  border-color: #8c2f39;
+  background-color: #fff;
+  outline: none;
+}
+
+#sanPhamModal h2,
+#phieuNhapModal h2,
+#changePasswordModal h2,
+#editUserModal h2 {
+  font-size: 3vh; /* 24px -> 3vh */
+  color: #8c2f39;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 3vh; /* 20px -> 3vh */
+}
+
+/* CSS riêng cho modal đổi mật khẩu */
+#changePasswordModal .form-input {
+  margin-bottom: 1.5vh; /* 10px -> 1.5vh */
+}
+
+#changePasswordModal .warning {
+  color: red;
+  margin-bottom: 2vh; /* 15px -> 2vh */
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 3vh;
+  gap: 1vw;
+}
+
+.pagination button {
+  padding: 1vh 1.5vw;
+  border: 0.1vh solid #ddd;
+  background-color: white;
+  cursor: pointer;
+  border-radius: 0.5vh;
+  transition: all 0.3s ease;
+  margin-bottom: 3vh;
+}
+
+.pagination button.active {
+  background-color: #e60012;
+  color: white;
+  border-color: #e60012;
+}
+
+/* =================================================================
+ * CSS TAB CHUYÊN DỤNG (CHO TỒN KHO)
+ * ================================================================= */
+.admin-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 2px solid #ccc;
+  margin-top: 15px;
+}
+
+.admin-tab-button {
+  padding: 10px 15px;
+  font-size: 1.1em;
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+  position: relative;
+  top: 2px; /* Dịch xuống 2px để khớp với border-bottom */
+  color: #555;
+}
+
+.admin-tab-button:hover {
+  background-color: #e9e9e9;
+}
+
+.admin-tab-button.active {
+  background-color: #8c2f39;
+  color: white;
+  border-color: #8c2f39;
+}
+
+.admin-tab-content h2,
+.admin-tab-content p,
+.admin-tab-content label { /* Sửa: .admin-tab-content p, label */
+  color: #8c2f39;
+}
+.admin-tab-content {
+  display: none;
+  padding: 10px 0;
+}
+
+.admin-tab-content.active {
+  display: block;
+}
+
+/* --- CSS MODAL CHUNG (Chuyển từ inline) --- */
+.background-hopform[id$="Modal"] {
+  display: none; /* Controlled by JS */
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000; /* Default z-index */
+}
+#editUserModal, #changePasswordModal {
+  z-index: 2000;
+}
+#reasonModal {
+  z-index: 2001;
+}
+/* THÊM: Thay thế inline style */
+#confirmDivModal {
+  z-index: 2002;
+}
+
+/* Nút Hủy (màu xám) chung trong modal */
+#closeEditUserModalBtn,
+#closeSanPhamModalBtn,
+#closePhieuNhapModalBtn,
+#closeDonHangModalBtn,
+#closeChangePassModalBtn,
+#reasonForm button[type="button"],
+#confirmDivCancelBtn { /* THÊM: Nút hủy của confirm modal */
+   background-color: #777;
+}
+
+/* Container chứa nút submit/cancel modal */
+#formEditUser > div:last-of-type,
+#formSanPham > div:last-of-type,
+#formPhieuNhap > div:last-of-type,
+#formDonHang > div:last-of-type,
+#formChangePassword > div:last-of-type,
+#reasonForm > div:last-of-type,
+#confirmDivModal .hopform form > div { /* THÊM: Áp dụng cho confirm modal */
+  display: flex;
+  gap: 2.5vw;
+  margin-top: 15px;
+}
+#formPhieuNhap > div:last-of-type,
+#formDonHang > div:last-of-type {
+  margin-top: 20px;
+}
+
+/* --- Modal Sửa User --- */
+#editUserEmail[readonly] {
+  background-color: #eee;
+  cursor: not-allowed;
+}
+
+/* --- Modal Sản Phẩm --- */
+#imagePreview {
+  width: 15vw;
+  border-radius: 1vw;
+  margin-top: 10px;
+  display: none;
+  border: 1px solid #ccc;
+  object-fit: cover;
+}
+#carFeaturesContainer {
+  display: none;
+}
+#carColorsContainer {
+  display: none;
+  margin-top: 3vh;
+  border-top: 2px solid #ccc;
+  padding-top: 2.5vh;
+}
+
+#carColorsContainer p {
+  font-size: 0.9em;
+  color: #555;
+}
+
+#carColorsContainer > div {
+  display: flex;
+  gap: 2.5vw;
+  align-items: flex-end;
+  background: #f9f9f9;
+  padding: 2.5vw;
+  border-radius: 1.5vw;
+  flex-wrap: wrap; /* Thêm cho mobile */
+}
+#carColorsContainer > div label { font-size: 0.9em; }
+#carColorsContainer > div .form-input,
+#carColorsContainer > div input[type="file"] { padding: 1.2vh; }
+#carColorsContainer > div > div { flex: 1; }
+#carColorsContainer > div > div:nth-child(3) { flex: 2; }
+#addCarColorBtn {
+  height: 5.5vh;
+  flex: 0.5;
+}
+#carColorsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+#carColorsTable th { text-align: left; }
+#carColorsTable th:last-child { text-align: center; }
+
+/* --- Modal Phiếu Nhập --- */
+#formPhieuNhap hr {
+  margin: 20px 0;
+}
+
+#formPhieuNhap > div:first-of-type { 
+  display: flex;
+  gap: 2vw;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  background: #f9f9f9;
+  padding: 2vw;
+  border-radius: 1vw;
+}
+
+#formPhieuNhap > div:first-of-type > div { flex: 1 1 25%; }
+#formPhieuNhap > div:first-of-type > div:nth-child(3) { flex: 1 1 40%; }
+#formPhieuNhap > div:first-of-type > div:nth-child(4) { flex: 1 1 15%; }
+#formPhieuNhap > div:first-of-type > div:nth-child(5) { flex: 1 1 20%; }
+#formPhieuNhap > div:first-of-type > div:nth-child(6) {
+  flex: 1 1 100%;
+  text-align: center;
+  margin-top: 10px;
+}
+
+#formPhieuNhap > div:first-of-type label { font-size: 0.9em; }
+#formPhieuNhap > div:first-of-type .form-input { padding: 1.2vh; }
+#addProductToPhieuBtn {
+  height: 5.5vh;
+  width: 50%;
+  padding: 1vh 2vw;
+}
+
+#formPhieuNhap h4[style*="margin-top"] {
+  margin-top: 20px;
+}
+#phieuNhapProductsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+#phieuNhapProductsTable th {
+  padding: 2vw;
+  border-bottom: 1px solid #ccc;
+  text-align: left;
+}
+#phieuNhapProductsTable th:nth-child(n+2) { text-align: right; }
+#phieuNhapProductsTable th:last-child { text-align: center; }
+#phieuNhapProductsTable tfoot td {
+  text-align: right;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* --- Modal Đơn Hàng --- */
+#dh-lydohuy-container {
+  display: none;
+  margin-top: 10px;
+  background: #fff5f5;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+#dh-lydohuy-container strong {
+  color: red;
+}
+#dh-lydohuy-container strong, #dh-lydohuy {
+  color: red;
+}
+#dh-lydohuy {
+  font-style: italic;
+}
+#donHangProductsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+#donHangProductsTable th {
+  text-align: left;
+  padding: 2vw;
+  border-bottom: 1px solid #ccc;
+}
+#donHangProductsTable th:nth-child(n+2) {
+  text-align: right;
+}
+
+#formDonHang hr {
+  margin: 20px 0;
+}
+
+#formDonHang hr + div {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+#formDonHang hr + div label[for="donHangStatusSelect"] {
+  font-weight: bold;
+  font-size: 1.1em;
+}
+
+#donHangStatusSelect {
+  flex: 1;
+}
+
+/* --- Modal Lý Do --- */
+#reasonInput {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+}
+
+/* =================================================================
+ * MEDIA QUERIES
+ * ================================================================= */
+
+/* ----- Dành cho Desktop (Ghi đè nếu cần) ----- */
+@media (min-width: 768px) {
+  body {
+    overflow: hidden;
+  }
+}
+
+/* ----- Dành cho Mobile (Ghi đè style ở trên) ----- */
+@media (max-width: 768px) {
+  /* =================================================================
+   * PHẦN LOGIN (NẾU CÓ)
+   * ================================================================= */
+
+  .khung_logo {
+    height: 15vh; /* Giảm chiều cao logo */
+  }
+
+  .hopform {
+    width: 90vw; /* Tăng chiều rộng form */
+    padding: 4vh 6vw;
+  }
+
+  /* Ghi đè padding 4vw cho mobile */
+  #sanPhamModal .hopform,
+  #phieuNhapModal .hopform,
+  #changePasswordModal .hopform,
+  #editUserModal .hopform,
+  #donHangModal .hopform,
+  #reasonModal .hopform,
+  #confirmDivModal .hopform {
+    width: 90vw; /* Tăng chiều rộng modal */
+    padding: 3vh 4vw;
+  }
+
+  #phieuNhapModal .hopform {
+    width: 95vw; /* Modal phiếu nhập gần full */
+  }
+
+  /* =================================================================
+   * GIAO DIỆN CHÍNH (ADMIN)
+   * ================================================================= */
+  .header {
+    height: auto; /* Chiều cao tự động */
+    min-height: 10vh;
+    padding: 10px;
+    flex-wrap: wrap; /* Cho phép logo và icon xuống hàng nếu cần */
+    justify-content: space-between;
+  }
+
+  .logo_header {
+    height: 8vh; /* Giảm chiều cao logo */
+  }
+
+  .account img {
+    height: 6vh; /* Giảm kích thước avatar */
+    width: 6vh;
+  }
+
+  .center {
+    flex-direction: column; /* XẾP CHỒNG NAVBAR VÀ CONTENT */
+    height: auto;
+    flex: 1;
+    overflow: hidden; 
+  }
+
+  .navbar {
+    width: 100%; /* Navbar chiếm toàn bộ chiều ngang */
+    height: auto;
+    padding: 1vh;
+    flex-direction: row; /* Biến navbar thành hàng ngang */
+    overflow-x: auto; /* Cho phép cuộn ngang */
+    background-color: #222; /* Hơi sáng hơn để dễ nhìn */
+  }
+
+  .navbar ul {
+    flex-direction: row; /* Các mục menu xếp hàng ngang */
+    gap: 1vw;
+  }
+
+  .navbar li {
+    padding: 1.5vh 3vw; /* Giảm padding */
+    white-space: nowrap; /* Ngăn chữ xuống hàng */
+    font-size: 1.8vh; /* Giảm cỡ chữ 1 chút */
+  }
+
+  .navbar li i {
+    display: none; /* Ẩn icon cho gọn */
+  }
+
+  .content {
+    padding: 0.7vw; /* Giảm padding trên mobile */
+    overflow: visible;
+  }
+
+  .page h2 {
+    font-size: 2.5vh; /* Giảm cỡ chữ tiêu đề */
+    margin-bottom: 2vh;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  table th,
+  table td {
+    padding: 1vh 0.5vw; /* Giảm padding của bảng */
+    font-size: 1.6vh; /* Giảm cỡ chữ bảng */
+    min-width: 2vw; /* Đặt chiều rộng tối thiểu */
+  }
+
+  /* Nút */
+  button {
+    padding: 1vh 2vw; /* Đồng nhất padding nút */
+    font-size: 1.6vh;
+  }
+
+  /* Form */
+  .form-container {
+    flex-direction: column; /* Xếp chồng */
+    gap: 1.5vh; /* Tăng khoảng cách một chút */
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .form-container > div {
+    width: 100%;
+    flex: 1 1 auto !important; /* Ghi đè style inline "flex: 1" */
+  }
+
+  /* 3. Thiết lập cho các input, select, VÀ button */
+  .form-container input, .form-container select, .form-container button {
+    width: 100% !important; /* Dùng 100% (thay vì 95%) */
+    box-sizing: border-box; /* Để padding không làm vỡ layout */
+    padding: 1.5vh !important; /* Đồng bộ padding cho đẹp */
+    height: auto !important; /* Ghi đè style inline "height: 5.5vh" của nút */
+  }
+
+  .filter-group {
+    width: 100%;
+  }
+
+  /* Trang Giá Bán */
+  #profit-settings-form {
+    grid-template-columns: 1fr; /* 1 cột duy nhất */
+  }
+
+  /* Sửa cuộn cho Báo cáo Tồn kho (vì nó là <div>) */
+  #nxtReportResult {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  /* Ghi đè các flex div trong formGhiDeGia */
+  #formGhiDeGia .form-container {
+    flex-direction: column;
+    gap: 1.5vh;
+  }
+  #formGhiDeGia .form-container > div,
+  #formGhiDeGia .form-container > div:nth-child(3),
+  #formGhiDeGia .form-container button {
+    flex: 1 1 auto !important; /* Ghi đè */
+    width: 100%;
+    box-sizing: border-box;
+  }
+  #formGhiDeGia .form-container button {
+     height: auto !important;
+  }
+
+  /* Tương tự cho modal phiếu nhập */
+  #formPhieuNhap > div:first-of-type {
+    flex-direction: column;
+    gap: 1.5vh;
+    align-items: stretch;
+  }
+   #formPhieuNhap > div:first-of-type > div,
+   #formPhieuNhap > div:first-of-type > div:nth-child(n) {
+     flex: 1 1 auto !important; /* Ghi đè */
+   }
+   #addProductToPhieuBtn {
+     width: 100%;
+   }
+
+  /* Tương tự cho modal màu xe */
+  #carColorsContainer > div {
+     flex-direction: column;
+     gap: 1.5vh;
+     align-items: stretch;
+  }
+   #carColorsContainer > div > div,
+   #carColorsContainer > div > div:nth-child(n),
+   #addCarColorBtn {
+     flex: 1 1 auto !important; /* Ghi đè */
+     height: auto !important;
+   }
+
+  /* Sửa lỗi padding cho input tìm kiếm */
+  #searchUser {
+    width: 100%;
+    padding: 1.5vh;
+    box-sizing: border-box;
+  }
+}

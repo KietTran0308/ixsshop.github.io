@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IXS x Honda | Ô tô</title>
+  
+  <link rel="stylesheet" href="CSS/Style.css" />
+  <link rel="stylesheet" href="css/form.css" />
+  
+  <link rel="icon" type="image/logonhom.png" href="image/logonhom.png">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+
+  <script src="script.js"></script>
+</head>
+
+<body>
+
+  <div class="khung_logo">
+    <img src="image/logonhom.png">
+  </div>
+
+  <div class="hopform" id="hopform">
+    
+    <form id="formdangnhap" class="formactive" onsubmit="Login(event)">
+      <h2>Đăng Nhập</h2>
+      <input type="email" class="form-input" placeholder="Email của bạn" required id="dangNhapEmail">
+      <input type="password" class="form-input" placeholder="Mật khẩu" required id="dangNhapPassword">
+
+      <div class="warning" id="warn1">Vui lòng nhập đầy đủ thông tin!</div>
+      <div class="warning" id="warn2">Sai email hoặc mật khẩu!</div>
+
+      <button type="submit" class="formbutton">Đăng Nhập</button>
+      
+      <div class="form-content">
+        <p>Chưa có tài khoản? <a href="#" onclick="hienDangKy()">Đăng ký</a></p>
+        <p class="p2"><a href="#" onclick="hienQuenMatKhau()">Quên mật khẩu?</a> | <a href="Main.html">Quay lại</a></p>
+      </div>
+    </form>
+
+    <form id="formdangky" class="form" onsubmit="Register(event)">
+      <h2>Đăng Ký</h2>
+      <input type="text" class="form-input" placeholder="Họ và tên" required id="dangKyHoTen">
+      
+      <input type="email" class="form-input" placeholder="Email" required id="dangKyEmail"
+             pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+             title="Email phải có định dạng (vd: user@gmail.com)">
+      
+      <input type="password" class="form-input" placeholder="Mật khẩu" required id="dangKyPassword" 
+             minlength="6" title="Mật khẩu phải có ít nhất 6 ký tự">
+      
+      <input type="text" class="form-input" placeholder="Số điện thoại" required id="dangKySdt" 
+             pattern="0[0-9]{9,10}" title="Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu từ số 0">
+      
+      <input type="text" class="form-input" placeholder="Địa chỉ" required id="dangKyDiaChi">
+      
+      <select class="form-input" required id="dangKyGioiTinh">
+        <option value="">Chọn giới tính</option>
+        <option>Nam</option>
+        <option>Nữ</option>
+        <option>Khác</option>
+      </select>
+      
+      <input type="date" class="form-input" required id="dangKySinhNhat">
+
+      <div class="warning" id="warn3"> Vui lòng nhập đầy đủ thông tin!</div>
+      <div class="warning" id="warn4">Email đã tồn tại!</div>
+
+      <button type="submit" class="formbutton">Tạo tài khoản</button>
+      
+      <p>Đã có tài khoản? <a href="#" onclick="hienDangNhap()">Đăng nhập</a></p>
+    </form>
+
+    <form id="formquenmatkhau" class="form" onsubmit="ResetPassword(event)">
+      <h2>Đặt Lại Mật Khẩu</h2>
+      <p style="font-size: 1.8vh; color: #333; text-align: center; margin-bottom: 2vh;">
+        Vui lòng nhập email và SĐT đã đăng ký để đặt lại mật khẩu.
+      </p>
+
+      <input type="email" class="form-input" placeholder="Email" required id="quenEmail"
+             pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+             title="Email phải có định dạng (vd: user@gmail.com)">
+      
+      <input type="text" class="form-input" placeholder="Số điện thoại" required id="quenSdt" 
+             pattern="0[0-9]{9, 10}" title="Số điện thoại phải có 10 hoặc 11 chữ số và bắt đầu từ số 0">
+      
+      <input type="password" class="form-input" placeholder="Mật khẩu mới (ít nhất 6 ký tự)" required 
+             id="quenPassword" minlength="6" title="Mật khẩu phải có ít nhất 6 ký tự">
+      
+      <input type="password" class="form-input" placeholder="Xác nhận mật khẩu mới" required 
+             id="quenConfirmPassword" minlength="6" title="Mật khẩu phải có ít nhất 6 ký tự">
+
+      <div class="warning" id="warn5">Vui lòng nhập đầy đủ thông tin!</div>
+      <div class="warning" id="warn6">Email hoặc Số điện thoại không đúng!</div>
+      <div class="warning" id="warn7">Mật khẩu mới không khớp!</div>
+
+      <button type="submit" class="formbutton">Đặt Lại Mật Khẩu</button>
+      
+      <p>Nhớ mật khẩu rồi? <a href="#" onclick="hienDangNhap()">Đăng nhập</a></p>
+    </form>
+
+  </div>
+</body>
+
+</html>
